@@ -1,0 +1,278 @@
+# 医院患者就诊数据分析系统配置文件
+
+# 数据生成配置
+data_generation:
+  # 默认记录数
+  default_n_records: 20000
+  # 随机种子
+  random_seed: 42
+  # 日期范围
+  date_range:
+    start_date: "2023-04-01"
+    end_date: "2024-03-31"
+  # 异常数据比例
+  anomaly_ratio: 0.02
+
+# 科室配置
+departments:
+  list:
+    - 内科
+    - 外科
+    - 妇产科
+    - 儿科
+    - 骨科
+    - 神经内科
+    - 心血管科
+    - 肿瘤科
+  # 科室就诊概率分布
+  probabilities:
+    - 0.18
+    - 0.15
+    - 0.12
+    - 0.10
+    - 0.12
+    - 0.13
+    - 0.12
+    - 0.08
+
+# 疾病配置
+diseases:
+  内科:
+    - 高血压
+    - 糖尿病
+    - 肺炎
+    - 胃炎
+    - 支气管炎
+  外科:
+    - 阑尾炎
+    - 胆囊炎
+    - 骨折
+    - 创伤
+    - 疝气
+  妇产科:
+    - 妊娠高血压
+    - 产后出血
+    - 子宫肌瘤
+    - 卵巢囊肿
+    - 早产
+  儿科:
+    - 小儿肺炎
+    - 腹泻
+    - 发热
+    - 哮喘
+    - 手足口病
+  骨科:
+    - 腰椎间盘突出
+    - 关节炎
+    - 骨质疏松
+    - 脊柱侧弯
+    - 股骨头坏死
+  神经内科:
+    - 脑梗塞
+    - 癫痫
+    - 帕金森
+    - 偏头痛
+    - 神经衰弱
+  心血管科:
+    - 冠心病
+    - 心律失常
+    - 心力衰竭
+    - 心肌炎
+    - 动脉硬化
+  肿瘤科:
+    - 肺癌
+    - 胃癌
+    - 乳腺癌
+    - 结肠癌
+    - 肝癌
+
+# 疾病严重程度分类（影响住院天数和费用）
+disease_severity:
+  # 严重疾病（长住院、高费用）
+  severe:
+    - 肺癌
+    - 胃癌
+    - 肝癌
+    - 脑梗塞
+    - 冠心病
+  # 中等疾病
+  moderate:
+    - 骨折
+    - 阑尾炎
+    - 胆囊炎
+  # 轻微疾病
+  mild: []
+
+# 基础费用配置（元）
+base_costs:
+  severe: 50000
+  moderate: 20000
+  minor_surgery: 15000
+  default: 2000
+
+# 性别配置
+genders:
+  list:
+    - 男
+    - 女
+  # 默认概率分布
+  default_probabilities:
+    - 0.52
+    - 0.48
+  # 儿科性别概率
+  pediatric_probabilities:
+    - 0.55
+    - 0.45
+
+# 治愈状态配置
+cure_statuses:
+  list:
+    - 治愈
+    - 好转
+    - 未愈
+    - 死亡
+  # 严重疾病治愈概率分布
+  severe_probabilities:
+    - 0.15
+    - 0.40
+    - 0.35
+    - 0.10
+  # 长住院治愈概率分布
+  long_stay_probabilities:
+    - 0.50
+    - 0.35
+    - 0.13
+    - 0.02
+  # 默认治愈概率分布
+  default_probabilities:
+    - 0.70
+    - 0.25
+    - 0.04
+    - 0.01
+
+# 年龄分布配置
+age_distribution:
+  儿科:
+    mean: 8
+    std: 5
+    min: 0
+    max: 14
+  妇产科:
+    mean: 32
+    std: 8
+    min: 18
+    max: 50
+  心血管科:
+    mean: 65
+    std: 12
+    min: 40
+    max: 95
+  肿瘤科:
+    mean: 65
+    std: 12
+    min: 40
+    max: 95
+  default:
+    mean: 45
+    std: 18
+    min: 0
+    max: 100
+
+# 住院天数配置
+hospital_days:
+  # 严重疾病基础天数
+  severe_base: 5
+  severe_exponential_mean: 15
+  # 中等疾病基础天数
+  moderate_base: 3
+  moderate_exponential_mean: 8
+  # 轻微疾病基础天数
+  mild_base: 1
+  mild_exponential_mean: 5
+  # 最大住院天数限制
+  max_days: 180
+  # 清洗阈值
+  clean_threshold: 365
+
+# 费用计算配置
+cost_calculation:
+  # 每日费用均值
+  daily_cost_mean: 2000
+  # 每日费用标准差
+  daily_cost_std: 500
+  # 随机波动标准差
+  random_cost_std: 3000
+  # 最小费用
+  min_cost: 500
+  # 清洗阈值
+  clean_min: 100
+  clean_max: 500000
+
+# 数据清洗配置
+data_cleaning:
+  # 年龄清洗阈值
+  age_min: 0
+  age_max: 120
+  # 关键字段
+  critical_columns:
+    - 患者ID
+    - 就诊科室
+    - 疾病诊断
+  # 治愈状态推断阈值
+  cure_inference:
+    short_stay: 5
+    medium_stay: 15
+
+# 年龄段分组配置
+age_groups:
+  bins:
+    - 0
+    - 18
+    - 35
+    - 50
+    - 65
+    - 100
+  labels:
+    - "0-17岁"
+    - "18-34岁"
+    - "35-49岁"
+    - "50-64岁"
+    - "65岁以上"
+
+# 可视化配置
+visualization:
+  # 图表颜色
+  colors:
+    primary: "#2E86AB"
+    secondary: "#A23B72"
+    accent: "#F18F01"
+    success: "#C73E1D"
+    neutral: "#6B7280"
+  # 图表尺寸
+  figure_size:
+    width: 20
+    height: 16
+  # DPI设置
+  dpi: 150
+  # 字体设置
+  font_family:
+    - SimHei
+    - Microsoft YaHei
+    - Arial Unicode MS
+  # 输出文件名
+  output_filename: "medical_analysis_charts.png"
+
+# 日志配置
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: INFO
+  # 日志格式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  # 日期格式
+  date_format: "%Y-%m-%d %H:%M:%S"
+  # 日志文件
+  file: "medical_analysis.log"
+  # 控制台输出
+  console_output: true
+  # 文件输出
+  file_output: true
