@@ -1,0 +1,66 @@
+2026-04-17 10:31:23 | medical_analysis | INFO | 配置文件加载成功: config/settings.yaml
+2026-04-17 10:31:23 | medical_analysis | INFO | 医院患者就诊数据分析系统启动
+2026-04-17 10:31:23 | medical_analysis | INFO | 配置参数: 记录数=20000, 随机种子=42
+2026-04-17 10:31:23 | medical_analysis | INFO | 开始执行: 数据生成
+2026-04-17 10:31:23 | medical_analysis | ERROR | 执行失败: 数据生成, 错误: Invalid value '[600 600 600 400 500 500 400 600 500 500 500 500 600 600 600 600 400 600
+ 600 600 600 600 600 400 400 500 500 500 400 500 500 400 400 500 600 500
+ 500 600 500 500 400 500 400 500 600 400 400 400 600 600 600 600 600 600
+ 600 600 600 600 500 500 500 400 500 400 500 600 500 500 500 400 600 600
+ 400 400 600 400 400 500 500 600 400 600 400 600 400 600 500 500 400 500
+ 600 400 600 500 600 500 400 600 600 500]' for dtype 'int32'
+2026-04-17 10:32:15 | medical_analysis | INFO | 配置文件加载成功: config/settings.yaml
+2026-04-17 10:32:15 | medical_analysis | INFO | 医院患者就诊数据分析系统启动
+2026-04-17 10:32:15 | medical_analysis | INFO | 配置参数: 记录数=20000, 随机种子=42
+2026-04-17 10:32:15 | medical_analysis | INFO | 开始执行: 数据生成
+2026-04-17 10:32:15 | medical_analysis | INFO | 执行完成: 数据生成完成，共 20000 条记录
+2026-04-17 10:32:15 | medical_analysis | INFO | 开始执行: 数据清洗
+2026-04-17 10:32:16 | medical_analysis | INFO | 执行完成: 数据清洗完成，删除 200 条异常记录，剩余 19800 条有效记录
+2026-04-17 10:32:16 | medical_analysis | INFO | 清洗报告:
+2026-04-17 10:32:16 | medical_analysis | INFO |   缺失值处理: 处理前缺失值总数: 100
+2026-04-17 10:32:16 | medical_analysis | INFO |   异常值处理: 删除异常记录: 200
+2026-04-17 10:32:16 | medical_analysis | INFO |   逻辑错误处理: 修正逻辑错误: 99
+2026-04-17 10:32:16 | medical_analysis | INFO |   删除记录数: 200
+2026-04-17 10:32:16 | medical_analysis | INFO |   剩余记录数: 19800
+2026-04-17 10:32:16 | medical_analysis | INFO | 开始执行: 统计分析
+2026-04-17 10:32:16 | medical_analysis | INFO | 执行完成: 统计分析完成
+2026-04-17 10:32:16 | medical_analysis | INFO | 
+============================================================
+2026-04-17 10:32:16 | medical_analysis | INFO | 医疗数据分析报告
+2026-04-17 10:32:16 | medical_analysis | INFO | ============================================================
+2026-04-17 10:32:16 | medical_analysis | INFO | 
+【年龄分布统计】
+2026-04-17 10:32:16 | medical_analysis | INFO |   平均年龄: 43.02
+2026-04-17 10:32:16 | medical_analysis | INFO |   中位年龄: 43.0
+2026-04-17 10:32:16 | medical_analysis | INFO |   年龄标准差: 21.36
+2026-04-17 10:32:16 | medical_analysis | INFO |   最小年龄: 0
+2026-04-17 10:32:16 | medical_analysis | INFO |   最大年龄: 100
+2026-04-17 10:32:16 | medical_analysis | INFO | 
+【性别占比】
+2026-04-17 10:32:16 | medical_analysis | INFO |   女: 54.19%
+2026-04-17 10:32:16 | medical_analysis | INFO |   男: 45.81%
+2026-04-17 10:32:16 | medical_analysis | INFO | 
+【费用与住院天数相关性】
+2026-04-17 10:32:16 | medical_analysis | INFO |   相关系数: 0.8698
+2026-04-17 10:32:16 | medical_analysis | INFO | 
+【科室就诊量排名】
+2026-04-17 10:32:16 | medical_analysis | INFO |   内科: 3568 人次
+2026-04-17 10:32:16 | medical_analysis | INFO |   外科: 2938 人次
+2026-04-17 10:32:16 | medical_analysis | INFO |   神经内科: 2548 人次
+2026-04-17 10:32:16 | medical_analysis | INFO |   妇产科: 2421 人次
+2026-04-17 10:32:16 | medical_analysis | INFO |   心血管科: 2360 人次
+2026-04-17 10:32:16 | medical_analysis | INFO | 
+【疾病治愈率TOP5】
+2026-04-17 10:32:16 | medical_analysis | INFO |   骨质疏松: 75.10%
+2026-04-17 10:32:16 | medical_analysis | INFO |   神经衰弱: 74.19%
+2026-04-17 10:32:16 | medical_analysis | INFO |   偏头痛: 72.50%
+2026-04-17 10:32:16 | medical_analysis | INFO |   手足口病: 72.28%
+2026-04-17 10:32:16 | medical_analysis | INFO |   卵巢囊肿: 72.27%
+2026-04-17 10:32:16 | medical_analysis | INFO | 
+============================================================
+2026-04-17 10:32:16 | medical_analysis | INFO | 开始执行: 可视化图表生成
+2026-04-17 10:32:18 | medical_analysis | INFO | 图表已保存至: medical_analysis_charts.png
+2026-04-17 10:32:18 | medical_analysis | INFO | 执行完成: 图表已保存至 medical_analysis_charts.png
+2026-04-17 10:32:18 | medical_analysis | INFO | 数据已保存至: medical_data_cleaned.csv
+2026-04-17 10:32:18 | medical_analysis | INFO | 分析完成！
+2026-04-17 10:32:18 | medical_analysis | INFO | - 清洗后数据: medical_data_cleaned.csv
+2026-04-17 10:32:18 | medical_analysis | INFO | - 可视化图表: medical_analysis_charts.png
