@@ -1,0 +1,16 @@
+2026-04-17 10:20:41 - medical_analysis - INFO - Starting medical analysis pipeline
+2026-04-17 10:20:41 - medical_analysis - INFO - Step 1/5: Generating medical data
+2026-04-17 10:20:41 - medical_analysis - ERROR - Analysis pipeline failed: Data generation failed: Invalid value '[400 400 500 600 500 500 600 500 500 400 500 400 500 600 400 400 400 600
+ 600 600 600 600 600 600 600 600 600 500 500 500 400 500 400 500 600 500
+ 500 500 400 600 600 400 400 600 400 400 500 500 600 400 600 400 600 400
+ 600 500 500 400 500 600 400 600 500 600 500 400 600 600 500 500 500 500
+ 500 600 500 400 600 400 400 500 500 600 400 600 500 600 600 400 500 500
+ 400 500 500 500 500 400 500 400 600 400]' for dtype 'int32'
+2026-04-17 10:20:59 - medical_analysis - INFO - Starting medical analysis pipeline
+2026-04-17 10:20:59 - medical_analysis - INFO - Step 1/5: Generating medical data
+2026-04-17 10:20:59 - medical_analysis - INFO - Step 2/5: Cleaning medical data
+2026-04-17 10:21:00 - medical_analysis - INFO - Step 3/5: Analyzing medical data
+2026-04-17 10:21:00 - medical_analysis - INFO - Step 4/5: Printing analysis report
+2026-04-17 10:21:00 - medical_analysis - INFO - Step 5/5: Generating visualization charts
+2026-04-17 10:21:05 - medical_analysis - INFO - Cleaned data saved to medical_data_cleaned.csv
+2026-04-17 10:21:05 - medical_analysis - INFO - Medical analysis pipeline completed successfully

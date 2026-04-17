@@ -1,0 +1,124 @@
+data_generation:
+  default_records: 20000
+  default_seed: 42
+  start_date: "2023-04-01"
+  end_date: "2024-03-31"
+  anomaly_ratio: 0.02
+  batch_size: 10000
+
+  age_distribution:
+    pediatrics:
+      mean: 8
+      std: 5
+      min: 0
+      max: 14
+    obstetrics:
+      mean: 32
+      std: 8
+      min: 18
+      max: 50
+    elderly_specialized:
+      mean: 65
+      std: 12
+      min: 40
+      max: 95
+    default:
+      mean: 45
+      std: 18
+      min: 0
+      max: 100
+
+  gender_distribution:
+    pediatrics_male_prob: 0.55
+    default_male_prob: 0.52
+
+  hospital_days:
+    severe_diseases:
+      base: 5
+      scale: 15
+    surgery_diseases:
+      base: 3
+      scale: 8
+    default:
+      base: 1
+      scale: 5
+    max_days: 180
+
+  treatment_cost:
+    per_day_mean: 2000
+    per_day_std: 500
+    noise_std: 3000
+    min_cost: 500
+    base_costs:
+      severe_cancer: 50000
+      severe_cardio: 20000
+      surgery: 15000
+      default: 2000
+
+  cure_status_weights:
+    severe_diseases: [0.15, 0.40, 0.35, 0.10]
+    long_stay: [0.50, 0.35, 0.13, 0.02]
+    default: [0.70, 0.25, 0.04, 0.01]
+    long_stay_threshold: 30
+
+departments:
+  - "内科"
+  - "外科"
+  - "妇产科"
+  - "儿科"
+  - "骨科"
+  - "神经内科"
+  - "心血管科"
+  - "肿瘤科"
+
+department_weights: [0.18, 0.15, 0.12, 0.10, 0.12, 0.13, 0.12, 0.08]
+
+diseases:
+  "内科": ["高血压", "糖尿病", "肺炎", "胃炎", "支气管炎"]
+  "外科": ["阑尾炎", "胆囊炎", "骨折", "创伤", "疝气"]
+  "妇产科": ["妊娠高血压", "产后出血", "子宫肌瘤", "卵巢囊肿", "早产"]
+  "儿科": ["小儿肺炎", "腹泻", "发热", "哮喘", "手足口病"]
+  "骨科": ["腰椎间盘突出", "关节炎", "骨质疏松", "脊柱侧弯", "股骨头坏死"]
+  "神经内科": ["脑梗塞", "癫痫", "帕金森", "偏头痛", "神经衰弱"]
+  "心血管科": ["冠心病", "心律失常", "心力衰竭", "心肌炎", "动脉硬化"]
+  "肿瘤科": ["肺癌", "胃癌", "乳腺癌", "结肠癌", "肝癌"]
+
+special_diseases:
+  severe_cancer: ["肺癌", "胃癌", "肝癌"]
+  severe_cardio: ["脑梗塞", "冠心病", "骨折"]
+  surgery: ["阑尾炎", "胆囊炎"]
+  low_cure_rate: ["肺癌", "胃癌", "肝癌", "帕金森"]
+
+genders: ["男", "女"]
+
+cure_statuses: ["治愈", "好转", "未愈", "死亡"]
+
+cleaning:
+  max_hospital_days: 365
+  min_treatment_cost: 100
+  max_treatment_cost: 500000
+  min_age: 0
+  max_age: 120
+  death_min_days: 3
+  cured_max_days: 60
+
+analysis:
+  age_bins: [0, 18, 35, 50, 65, 100]
+  age_labels: ["0-17岁", "18-34岁", "35-49岁", "50-64岁", "65岁以上"]
+
+visualization:
+  figure_size: [20, 16]
+  dpi: 150
+  colors:
+    primary: "#2E86AB"
+    secondary: "#A23B72"
+    accent: "#F18F01"
+    success: "#C73E1D"
+    neutral: "#6B7280"
+  font_family: ["SimHei", "Microsoft YaHei", "Arial Unicode MS"]
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  file: "medical_analysis.log"
